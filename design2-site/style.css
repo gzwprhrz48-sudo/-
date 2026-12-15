@@ -1,0 +1,82 @@
+/* 線の中にある世界 ― 共通CSS（v2雛形）
+   ターゲット：10代（中高生〜大学1年生）／スマホ中心
+   アクセント：三菱ユニのえび茶色 #8b3a3a
+   方針：画像は軽く、専門用語は少なく、写真はすべて自分の撮影に差し替え */
+:root {
+  --accent: #8b3a3a;
+  --accent-light: #f6ecec;
+  --ink: #2b2622;
+  --paper: #fdfbf7;
+  --line: #e3d9d2;
+  --muted: #7a6f68;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  line-height: 1.8;
+  font-size: 16px;
+}
+header.site { border-bottom: 3px solid var(--accent); padding: 1rem 1.2rem 0.6rem; }
+header.site .title { font-size: 1.25rem; font-weight: 700; margin: 0; }
+header.site .title a { color: var(--ink); text-decoration: none; }
+header.site .sub { color: var(--muted); font-size: 0.85rem; margin: 0.2rem 0 0.6rem; }
+nav.main { display: flex; flex-wrap: wrap; gap: 0.4rem; padding-bottom: 0.8rem; }
+nav.main a {
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 0.25rem 0.8rem;
+  font-size: 0.9rem;
+}
+nav.main a[aria-current="page"] { background: var(--accent); color: #fff; }
+main { max-width: 720px; margin: 0 auto; padding: 1.2rem; }
+h1 { font-size: 1.6rem; line-height: 1.4; border-left: 6px solid var(--accent); padding-left: 0.7rem; }
+h2 { font-size: 1.2rem; margin-top: 2rem; border-bottom: 2px solid var(--line); padding-bottom: 0.3rem; }
+.lead { font-size: 1.05rem; }
+.photo {
+  border: 1px dashed var(--accent);
+  background: var(--accent-light);
+  border-radius: 8px;
+  padding: 2.2rem 1rem;
+  text-align: center;
+  color: var(--accent);
+  margin: 1rem 0;
+}
+.photo small { display: block; color: var(--muted); margin-top: 0.4rem; }
+.shot { margin: 1rem 0; }
+.shot img { width: 100%; height: auto; display: block; border-radius: 8px; }
+.shot figcaption { color: var(--muted); font-size: 0.9rem; text-align: center; margin-top: 0.4rem; }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; margin: 1rem 0; padding-left: 2.6rem; position: relative; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+.sitemap { display: grid; gap: 0.6rem; margin: 1rem 0; }
+.sitemap a {
+  display: block; border: 1px solid var(--line); border-radius: 8px;
+  padding: 0.8rem 1rem; text-decoration: none; color: var(--ink);
+}
+.sitemap a b { color: var(--accent); }
+.sitemap a span { display: block; font-size: 0.85rem; color: var(--muted); }
+.note {
+  background: var(--accent-light); border-radius: 8px;
+  padding: 0.8rem 1rem; font-size: 0.9rem; margin: 1.5rem 0;
+}
+.source { color: var(--muted); font-size: 0.85rem; }
+footer.site {
+  max-width: 720px; margin: 2rem auto 0; padding: 1rem 1.2rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem;
+}
+@media (min-width: 720px) {
+  body { font-size: 17px; }
+  h1 { font-size: 1.9rem; }
+  .sitemap { grid-template-columns: 1fr 1fr; }
+}
